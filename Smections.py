@@ -8,6 +8,9 @@ CATEGORIES = [{"category": "LIBRARIES", "color": "#ffde59", "words": ["HILLYER",
               {"category": "CAMPUS TOUR", "color": "#99c5ff", "words": ["BOOKSTORE", "ART MUSEUM", "BOTANIC GARDEN", "ADMISSIONS"]},
               {"category": "___ DAY", "color": "#ab52c5", "words": ["MOUNTAIN", "IVY", "CROMWELL", "JULIA CHILD"]}]
 
+def load_categories(file_name):
+    with open(file_name, encoding="utf-8") as file:
+        return json.load(file)
 
 class Sminections:
     
@@ -69,10 +72,8 @@ class Sminections:
         
         self.buttons = {}
         self.draw_grid()
+        load_categories(self, "game1.json")
     
-    def load_categories(self,file_name):
-        with open(file_name, encoding="utf-8") as file:
-            return json.load(file)
     
     def draw_grid(self):
         for widget in self.grid_frame.winfo_children():
@@ -175,3 +176,4 @@ if __name__ == "__main__":
     root = tk.Tk()
     game = Sminections(root)
     root.mainloop()
+
