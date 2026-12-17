@@ -8,12 +8,13 @@ CATEGORIES = [{"category": "LIBRARIES", "color": "#ffde59", "words": ["HILLYER",
               {"category": "CAMPUS TOUR", "color": "#99c5ff", "words": ["BOOKSTORE", "ART MUSEUM", "BOTANIC GARDEN", "ADMISSIONS"]},
               {"category": "___ DAY", "color": "#ab52c5", "words": ["MOUNTAIN", "IVY", "CROMWELL", "JULIA CHILD"]}]
 
+""" I received Jordan's help with calling other .json files to create three different puzzles."""
 def load_categories(file_name):
     with open(file_name, encoding="utf-8") as file:
         return json.load(file)
 
 class Sminections:
-    
+    """ I used class notes, AI, and Tkinter guides to learn how to create a proper class and start the game window"""
     def __init__(self, root):
         global CATEGORIES
         self.root = root
@@ -25,7 +26,8 @@ class Sminections:
         self.mistakes = 4
         self.selected = []
         self.solved_categories = []
-        
+
+      """Here, Jordan helped me shuffle between my three puzzles"""
         try:
             CATEGORIES = load_categories("game1.json")
             
@@ -41,7 +43,8 @@ class Sminections:
             font=("Menlo", 14, "bold",),
             bg="white",
         )
-        
+
+        """ I used some Tkinter Python guides on using self.___ and setting up fonts """
         self.title_label.pack(pady=15)
         
         self.solved_frame = tk.Frame(root, bg="white")
@@ -74,7 +77,7 @@ class Sminections:
         self.draw_grid()
         load_categories(self, "game1.json")
     
-    
+    """ I used AI to help me create a grid and make the buttons """
     def draw_grid(self):
         for widget in self.grid_frame.winfo_children():
             widget.destroy()
@@ -98,7 +101,7 @@ class Sminections:
             btn.grid(row=row, column=col, padx=5, pady=5)
             self.buttons[word] = btn
             
-            
+    """ I used Tkinter guides and AI to help me turn the key components of the game into functions """     
     def toggle_word(self,word):
         if word in self.selected:
             self.selected.remove(word)
